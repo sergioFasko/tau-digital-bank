@@ -2,16 +2,24 @@ name: run unit tests of feature branches
 
 on:
   push:
-    branches: 
-      'feature/*'
-      
+    branches:
+      - 'feature/*'
+
 jobs:
   run-unit-test:
     runs-on: ubuntu-latest
-    
-    steps: 
+
+    steps:
       - name: Checkout
-        uses: actions/checkout@v3.3.0
-        
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
       - name: run unit test
         run: mvn test
+
